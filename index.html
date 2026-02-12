@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StyleMate - Phối Đồ Học Sinh</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <header>
+            <h1>🌸 StyleMate Tết 🧧</h1>
+            <nav class="tabs">
+                <button class="tab-btn active" onclick="switchTab('home')">Trang Chủ</button>
+                <button class="tab-btn" onclick="switchTab('wardrobe')">Tủ Đồ</button>
+            </nav>
+        </header>
+
+        <section id="home" class="tab-content active">
+            <div class="form-container">
+                <h2>Thông Tin Của Bạn</h2>
+                
+                <div class="row">
+                    <div class="input-group">
+                        <label>Giới tính</label>
+                        <select id="gender">
+                            <option value="female">Nữ</option>
+                            <option value="male">Nam</option>
+                            <option value="other">Khác</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Cân nặng (kg)</label>
+                        <input type="number" id="weight" placeholder="VD: 48" value="48">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Chiều cao (cm)</label>
+                    <input type="number" id="height" placeholder="VD: 158" value="158">
+                </div>
+
+                <div class="input-group">
+                    <label>Dáng người</label>
+                    <div class="select-with-icon">
+                        <select id="bodyShape" onchange="updateBodyShapeIcon()">
+                            <option value="pear">Dáng Quả Lê (Hông to)</option>
+                            <option value="inverted_triangle">Dáng Tam Giác Ngược (Vai rộng)</option> <option value="apple">Dáng Quả Táo (Bụng to)</option>
+                            <option value="rectangle">Dáng Chữ Nhật (Thẳng đuột)</option>
+                            <option value="hourglass">Dáng Đồng Hồ Cát (Chuẩn)</option>
+                        </select>
+                        <img id="bodyShapeIcon" src="" alt="Body Shape">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Khuôn mặt</label>
+                    <select id="faceShape">
+                        <option value="long" selected>Mặt Dài (Bạn)</option>
+                        <option value="round">Mặt Tròn</option>
+                        <option value="square">Mặt Vuông</option>
+                    </select>
+                </div>
+
+                <div class="row">
+                    <div class="input-group">
+                        <label>Thời tiết</label>
+                        <select id="weather">
+                            <option value="hot">Nóng</option>
+                            <option value="cool">Mát mẻ</option>
+                            <option value="cold">Lạnh</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Hoàn cảnh</label>
+                        <select id="occasion">
+                            <option value="school">Đi học</option>
+                            <option value="hangout">Đi chơi</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button class="primary-btn" onclick="suggestOutfit()">✨ PHỐI ĐỒ NGAY</button>
+            </div>
+
+            <div id="resultArea" class="result-container hidden">
+                <h3>Outfit Gợi Ý</h3>
+                <p id="explanation" class="explanation-text"></p>
+                
+                <div class="outfit-display">
+                    <div class="outfit-item">
+                        <span>Áo</span>
+                        <img id="resTopImg" src="" alt="Top">
+                        <p id="resTopName"></p>
+                    </div>
+                    <div class="outfit-item">
+                        <span>Quần</span>
+                        <img id="resBottomImg" src="" alt="Bottom">
+                        <p id="resBottomName"></p>
+                    </div>
+                    <div class="outfit-item">
+                        <span>Giày</span>
+                        <img id="resShoeImg" src="" alt="Shoes">
+                        <p id="resShoeName"></p>
+                    </div>
+                </div>
+                
+                <div id="accessorySuggestion" class="accessory-box hidden"></div>
+            </div>
+        </section>
+
+        <section id="wardrobe" class="tab-content hidden">
+            <div class="add-item-form">
+                <h3>Thêm Đồ Mới</h3>
+                <input type="text" id="newItemName" placeholder="Tên món đồ (VD: Áo len dày)...">
+                
+                <div class="row">
+                    <select id="newItemCategory">
+                        <option value="top">Áo</option>
+                        <option value="bottom">Quần</option>
+                        <option value="shoes">Giày/Dép</option>
+                    </select>
+                    <select id="newItemGender">
+                        <option value="unisex">Nam và Nữ</option>
+                        <option value="female">Nữ</option>
+                        <option value="male">Nam</option>
+                    </select>
+                </div>
+
+                <div class="row">
+                    <select id="newItemSeason">
+                        <option value="all">Mùa nào cũng được</option>
+                        <option value="hot">Mùa Hè (Nóng)</option>
+                        <option value="cold">Mùa Đông (Lạnh)</option>
+                        <option value="cool">Mùa Thu (Mát)</option>
+                    </select>
+                    <select id="newItemContext">
+                        <option value="all">Đi đâu cũng được</option>
+                        <option value="school">Chỉ Đi Học</option>
+                        <option value="hangout">Chỉ Đi Chơi</option>
+                    </select>
+                </div>
+
+                <div class="row">
+                    <input type="text" id="newItemColor" placeholder="Màu sắc (VD: white, black)...">
+                    <select id="newItemFit">
+                        <option value="regular">Vừa vặn (Regular)</option>
+                        <option value="oversized">Rộng (Oversized)</option>
+                        <option value="tight">Bó sát (Tight)</option>
+                    </select>
+                </div>
+
+                <input type="text" id="newItemImg" placeholder="Dán link ảnh vào đây...">
+                <button class="secondary-btn" onclick="addNewItem()">+ Thêm Vào Tủ</button>
+            </div>
+
+            <h3>Kho Đồ Của Bạn</h3>
+            <button onclick="resetData()" style="background:orange; color:white; border:none; padding:5px 10px; border-radius:5px; cursor:pointer; margin-bottom:10px;">
+                ↻ Cập nhật lại dữ liệu gốc (Nếu bị lỗi)
+            </button>
+            
+            <div id="wardrobeGrid" class="grid-container"></div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

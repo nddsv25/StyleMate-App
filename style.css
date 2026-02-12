@@ -1,0 +1,278 @@
+/* --- THEME TẾT NGUYÊN ĐÁN --- */
+:root {
+    --primary-color: #d32f2f; /* Đỏ may mắn */
+    --primary-dark: #b71c1c;  /* Đỏ đậm */
+    --accent-color: #ffeb3b;  /* Vàng hoa mai */
+    --bg-color: #fff8e1;      /* Nền vàng kem nhẹ nhàng */
+    --card-bg: #ffffff;
+    --text-color: #4e342e;    /* Nâu đất */
+    --border-radius: 16px;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 18px;
+    background-color: var(--bg-color);
+    /* Thêm hoa văn nền (nếu có) hoặc để trơn */
+    background-image: radial-gradient(#ffccbc 1px, transparent 1px);
+    background-size: 20px 20px;
+    margin: 0;
+    padding: 20px;
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+/* Trang trí tiêu đề Tết */
+header h1 {
+    text-align: center;
+    color: var(--primary-color);
+    margin-bottom: 25px;
+    font-size: 2.5rem;
+    text-transform: uppercase;
+    text-shadow: 2px 2px 0px var(--accent-color); /* Bóng chữ màu vàng */
+    border-bottom: 3px dashed var(--primary-color);
+    padding-bottom: 10px;
+    display: inline-block;
+    width: 100%;
+}
+
+/* Nút bấm chuyển sang màu Đỏ - Vàng */
+.primary-btn {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(to right, var(--primary-dark), var(--primary-color));
+    color: white; /* Chữ trắng */
+    border: 2px solid var(--accent-color); /* Viền vàng */
+    border-radius: var(--border-radius);
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+    text-transform: uppercase;
+    box-shadow: 0 4px 6px rgba(211, 47, 47, 0.3);
+    transition: 0.3s;
+}
+
+.primary-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 10px rgba(211, 47, 47, 0.4);
+}
+
+.tab-btn.active {
+    background: var(--primary-color);
+    color: var(--accent-color); /* Chữ vàng trên nền đỏ */
+    border-bottom: 3px solid var(--accent-color);
+}
+
+/* Khung kết quả mang phong cách bao lì xì */
+.result-container {
+    margin-top: 30px;
+    padding: 20px;
+    background: #ffebee; /* Hồng phấn rất nhạt */
+    border: 2px solid var(--primary-color);
+    border-radius: var(--border-radius);
+    position: relative;
+}
+
+.result-container::before {
+    content: "🧧"; /* Icon bao lì xì trang trí */
+    position: absolute;
+    top: -15px;
+    right: -10px;
+    font-size: 30px;
+    transform: rotate(15deg);
+}
+
+/* Các phần khác giữ nguyên hoặc chỉnh nhẹ màu viền */
+input, select {
+    border: 1px solid #ffccbc;
+}
+input:focus, select:focus {
+    border-color: var(--primary-color);
+    outline: none;
+    box-shadow: 0 0 5px rgba(211, 47, 47, 0.3);
+}
+
+.app-container {
+    max-width: 500px;
+    margin: 0 auto;
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* Header */
+header h1 {
+    text-align: center;
+    color: var(--primary-dark);
+    margin-bottom: 25px;
+    font-size: 2.2rem; /* Tiêu đề to hơn */
+}
+
+.tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+    padding: 5px;
+    background: #eee;
+    border-radius: 30px;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    background: transparent;
+    border-radius: 25px;
+    font-size: 1.1rem; /* Chữ tab to hơn */
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.tab-btn.active {
+    background: var(--primary-color);
+    color: white;
+}
+
+.hidden { display: none; }
+
+/* Form Styles - Tăng kích thước */
+.input-group { margin-bottom: 20px; }
+.row { display: flex; gap: 15px; }
+.row .input-group, .row select, .row input { flex: 1; }
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+input, select {
+    width: 100%;
+    padding: 14px; /* Ô nhập to hơn */
+    font-size: 1rem;
+    border: 2px solid #ddd;
+    border-radius: var(--border-radius);
+    box-sizing: border-box;
+}
+
+input:focus, select:focus {
+    border-color: var(--primary-color);
+    outline: none;
+}
+
+.select-with-icon {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+#bodyShapeIcon {
+    width: 60px;
+    height: 120px;
+    object-fit: contain;
+    border: 1px solid #eee;
+    border-radius: 8px;
+}
+
+/* Buttons - Tăng kích thước */
+.primary-btn {
+    width: 100%;
+    padding: 18px; /* Nút to hơn */
+    background: var(--primary-dark);
+    color: white;
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+    text-transform: uppercase;
+}
+
+.secondary-btn {
+    width: 100%;
+    padding: 12px;
+    background: #333;
+    color: white;
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    margin-top: 10px;
+    font-size: 1rem;
+    font-weight: bold;
+}
+
+/* Result Area */
+.result-container {
+    margin-top: 30px;
+    padding: 20px;
+    background: #fff0f3;
+    border: 2px dashed var(--primary-dark);
+    border-radius: var(--border-radius);
+}
+
+.outfit-display {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.outfit-item { text-align: center; flex: 1; }
+
+.outfit-item img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    background: white;
+}
+
+.outfit-item p {
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+/* Wardrobe Grid */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.grid-item {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.grid-item img {
+    width: 100%;
+    height: 150px; /* Ảnh to hơn */
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.grid-item h4 { margin: 10px 0 5px; font-size: 1rem; }
+
+.delete-btn {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: #ff4444;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    font-weight: bold;
+    cursor: pointer;
+}
